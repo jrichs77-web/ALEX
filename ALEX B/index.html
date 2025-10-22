@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Alex Buhai — Freelance Video Editor</title>
+  <meta name="description" content="Freelance video editor based in London. Editing for film, branded content, social, and documentaries. Fast, reliable, and story-first." />
+  <meta name="author" content="Alex Buhai" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+  <meta property="og:title" content="Alex Buhai — Freelance Video Editor" />
+  <meta property="og:description" content="Editing for film, branded content, social, and documentaries. Based in London, available worldwide." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/images/alex-portrait.jpg" />
+  <meta property="og:locale" content="en_GB" />
+  <meta name="theme-color" content="#ffffff"/>
+  <style>
+    /* ---------- THEME TOKENS ---------- */
+    :root {
+      --bg: #ffffff;
+      --text: #111213;
+      --subtle: #6b7280;
+      --muted: #f6f7f9;
+      --card: #ffffff;
+      --ring: rgba(17,18,19,.12);
+      --ring-strong: rgba(17,18,19,.18);
+      --shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 30px rgba(0,0,0,.08);
+      --bg-gradient: radial-gradient(1200px 800px at 10% 0%, #ffffff 0%, #f8fafc 50%, #ffffff 100%);
+      --header-bg: rgba(255,255,255,.9);
+    }
+    html[data-theme="dark"] {
+      --bg: #0b0c0f;
+      --text: #f5f6f7;
+      --subtle: #a1a1aa;
+      --muted: #121318;
+      --card: #0f1116;
+      --ring: rgba(255,255,255,.14);
+      --ring-strong: rgba(255,255,255,.24);
+      --shadow: 0 1px 2px rgba(0,0,0,.35), 0 12px 40px rgba(0,0,0,.45);
+      --bg-gradient: radial-gradient(1200px 800px at 10% 0%, #0f1116 0%, #0b0c0f 40%, #0b0c0f 100%);
+      --header-bg: rgba(11,12,15,.85);
+    }
+
+    /* ---------- BASE ---------- */
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0; background: var(--bg-gradient); color: var(--text);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Apple Color Emoji","Segoe UI Emoji";
+      line-height: 1.55; letter-spacing: 0.01em;
+      transition: background .25s ease, color .25s ease;
+      padding-top: 72px; /* space for fixed header */
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .container { width: min(1120px, 92%); margin: 0 auto; }
+
+    /* ---------- HEADER (FIXED) ---------- */
+    header { position: fixed; top: 0; left: 0; right: 0; z-index: 9999; backdrop-filter: saturate(150%) blur(8px); background: var(--header-bg); border-bottom: 1px solid var(--ring); box-shadow: 0 2px 8px rgba(0,0,0,0.06); transition: background .25s ease, border-color .25s ease, box-shadow .25s ease; }
+    .nav { display:flex; justify-content: space-between; align-items:center; padding: 14px 0; }
+    .brand { font-family: "Playfair Display", serif; font-weight: 700; font-size: 1.15rem; letter-spacing: .02em; }
+    .nav a { margin-left: 20px; font-weight: 500; color: var(--subtle); }
+    .nav a:hover { color: var(--text); }
+
+    /* ---------- UI ---------- */
+    .btn { display:inline-flex; align-items:center; gap:.5rem; padding: 12px 18px; border-radius: 14px; background: var(--text); color: var(--bg); border: 1px solid var(--ring); box-shadow: var(--shadow); transition: transform .08s ease, box-shadow .2s ease, opacity .2s, background .25s ease, color .25s ease, border-color .25s ease; }
+    .btn:hover { transform: translateY(-1px); }
+    .btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--ring); }
+
+    /* ---------- LAYOUT ---------- */
+    .hero { display:grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center; padding: 64px 0 32px; }
+    .kicker { color: var(--subtle); font-weight: 600; text-transform: uppercase; letter-spacing:.12em; font-size: .78rem; }
+    h1 { font-family: "Playfair Display", serif; font-weight: 700; font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.1; margin: 10px 0 16px; }
+    .lede { font-size: clamp(1rem, 2.4vw, 1.15rem); color: var(--subtle); }
+
+    .hero-card { background: linear-gradient(180deg, rgba(255,255,255,.02), var(--card)); border: 1px solid var(--ring); border-radius: 20px; overflow: hidden; box-shadow: var(--shadow); transition: background .25s ease, border-color .25s ease; }
+    .portrait { aspect-ratio: 4/5; object-fit: cover; }
+
+    .pillbar { display:flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .pill { padding:8px 12px; border-radius: 999px; background: var(--muted); border:1px solid var(--ring); font-size:.9rem; }
+
+    .section { padding: 56px 0; border-top: 1px solid var(--ring); }
+    .section h2 { font-family: "Playfair Display", serif; font-size: clamp(1.4rem, 3vw, 2.2rem); margin: 0 0 14px; }
+    .section p.lead { color: var(--subtle); max-width: 62ch; }
+
+    /* video grids */
+    .video-grid { display:grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 14px; }
+    .video-card { border-radius: 14px; overflow: hidden; border: 1px solid var(--ring); background: var(--card); box-shadow: var(--shadow); }
+    .video-card a { display:block; position: relative; }
+    .video-card img { aspect-ratio: 16/9; object-fit: cover; width: 100%; height: auto; display:block; }
+    .video-card span { display:block; padding: 10px 12px; font-size:.92rem; color: var(--subtle); }
+
+    /* logos */
+    .logo-grid { display:grid; grid-template-columns: repeat(7, 1fr); gap: 14px; margin-top: 16px; align-items:center; }
+    .logo { height: 52px; background: var(--card); border: 1px solid var(--ring); border-radius: 12px; display:flex; align-items:center; justify-content:center; padding: 8px; box-shadow: var(--shadow); }
+    .logo img { max-height: 36px; width: auto; filter: grayscale(1); opacity:.85; }
+
+    /* instagram */
+    .insta-grid { display:grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+    .insta-grid a { position:relative; border-radius: 12px; overflow: hidden; border: 1px solid var(--ring); background: var(--card); }
+    .insta-grid img, .insta-grid video { width:100%; height:auto; display:block; aspect-ratio:1/1; object-fit: cover; }
+
+    .services { display:grid; grid-template-columns: repeat(3,1fr); gap: 18px; margin-top: 24px; }
+    .card { background: var(--card); border: 1px solid var(--ring); border-radius: 18px; padding: 18px; box-shadow: var(--shadow); transition: background .25s ease, border-color .25s ease; }
+    .card h3 { margin: 6px 0 6px; font-size:1.1rem; }
+    .card p { color: var(--subtle); font-size:.98rem; }
+
+    .grid { display:grid; grid-template-columns: repeat(12,1fr); gap: 12px; }
+    .col-7 { grid-column: span 7; }
+    .col-5 { grid-column: span 5; }
+
+    .embed { position: relative; width: 100%; aspect-ratio: 16/9; border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); border: 1px solid var(--ring); }
+    .embed iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+
+    .work-grid { display:grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
+    .thumb { border-radius: 14px; overflow:hidden; border: 1px solid var(--ring); position:relative; }
+    .thumb img { aspect-ratio: 16/9; object-fit: cover; }
+    .thumb span { position:absolute; left:10px; bottom:10px; background: rgba(0,0,0,.25); color:#fff; padding:6px 10px; border-radius: 999px; font-size:.82rem; backdrop-filter: blur(6px) saturate(140%); }
+
+    blockquote { margin: 0; padding: 20px; border-left: 3px solid var(--ring); background: var(--muted); border-radius: 12px; color: var(--subtle); }
+
+    .about { display:grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+
+    footer { padding: 40px 0 56px; border-top: 1px solid var(--ring); }
+    .footerbar { display:flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items:center; }
+    .social a { margin-right: 12px; color: var(--subtle); }
+    .social a:hover { color: var(--text); }
+
+    /* Reveal on scroll */
+    [data-reveal] { opacity: 0; transform: translateY(12px); transition: opacity .6s ease, transform .6s ease; will-change: opacity, transform; }
+    [data-reveal].is-visible { opacity: 1; transform: none; }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; }
+      .services { grid-template-columns: 1fr; }
+      .about { grid-template-columns: 1fr; }
+      .work-grid { grid-template-columns: 1fr 1fr; }
+      .grid { grid-template-columns: 1fr; }
+      .col-7, .col-5 { grid-column: 1 / -1; }
+      .video-grid { grid-template-columns: repeat(2,1fr); }
+      .logo-grid { grid-template-columns: repeat(4,1fr); }
+    }
+    @media (max-width: 560px) {
+      .work-grid { grid-template-columns: 1fr; }
+      .nav a { margin-left: 14px; }
+      .btn { padding: 11px 16px; }
+      .insta-grid { grid-template-columns: repeat(2,1fr); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      [data-reveal] { transition: none; transform: none !important; opacity: 1 !important; }
+      body { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">Alex Buhai</div>
+      <nav aria-label="Primary">
+        <a href="#work">Work</a>
+        <a href="#services">Services</a>
+        <a href="#clients">Clients</a>
+        <a href="#instagram">Instagram</a>
+        <a href="#about">About</a>
+        <a href="#contact" class="btn ghost" style="margin-left:16px">Enquire</a>
+        <button id="themeToggle" class="btn ghost" style="margin-left:10px" aria-pressed="false" aria-label="Toggle theme" title="Toggle theme">☀️</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="container hero" id="home">
+      <div>
+        <div class="kicker" data-reveal>Freelance Video Editor · London</div>
+        <h1 data-reveal>Story-first editing for film, brand & social</h1>
+        <p class="lede" data-reveal>I help directors, producers and creators shape engaging, emotionally clear cuts — from pitch teasers and branded content to documentaries and social campaigns. Fast turnaround, tidy timelines, calm comms.</p>
+        <div class="pillbar" aria-label="Software & skills" data-reveal>
+          <span class="pill">Premiere Pro</span>
+          <span class="pill">DaVinci Resolve</span>
+          <span class="pill">After Effects (basic)</span>
+          <span class="pill">Colour & sound prep</span>
+          <span class="pill">Subtitles & delivery</span>
+        </div>
+        <div style="margin-top:20px; display:flex; gap:12px; flex-wrap:wrap;" data-reveal>
+          <a href="#contact" class="btn" aria-label="Enquire about availability">Check availability</a>
+          <a href="#work" class="btn ghost" aria-label="See selected work">See work</a>
+        </div>
+      </div>
+      <div class="hero-card" aria-label="Portrait of Alex" data-reveal>
+        <!-- Replace src with the real portrait path or URL -->
+        <img class="portrait" src="https://images.unsplash.com/photo-1554151228-14d9def656e4?q=80&w=1200&auto=format&fit=crop" alt="Portrait of Alex Buhai"/>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section container" id="about">
+      <h2 data-reveal>About</h2>
+      <div class="about">
+        <p data-reveal>Hi, I’m Alex — a London-based freelance video editor and post-production supervisor. I care about clean narrative, rhythm and respectful collaboration. I’ve cut branded pieces, social campaigns and short non-fiction. Comfortable in Premiere Pro and Resolve, with light work in After Effects. Available for remote or on-site gigs.</p>
+        <div data-reveal>
+          <ul>
+            <li><strong>Based:</strong> London, UK (available worldwide)</li>
+            <li><strong>Turnaround:</strong> fast, with sensible feedback windows</li>
+            <li><strong>Delivery:</strong> ProRes / H.264 / captions / versioning</li>
+            <li><strong>Workflow:</strong> proxies, shared drives, organised bins</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Work -->
+    <section class="section container" id="work">
+      <h2 data-reveal>Selected work</h2>
+
+      <!-- TV COMMERCIALS & MUSIC VIDEOS -->
+      <h3 class="kicker" data-reveal style="margin-top:10px">TV COMMERCIALS &amp; MUSIC VIDEOS</h3>
+      <div class="video-grid">
+        <div class="video-card" data-reveal>
+          <a href="https://www.youtube.com/watch?v=VIDEO_ID_1" target="_blank" rel="noopener">
+            <img src="https://i.ytimg.com/vi/VIDEO_ID_1/hqdefault.jpg" alt="TV/Music video 1" loading="lazy" />
+            <span>Project title 1</span>
+          </a>
+        </div>
+        <div class="video-card" data-reveal>
+          <a href="https://www.youtube.com/watch?v=VIDEO_ID_2" target="_blank" rel="noopener">
+            <img src="https://i.ytimg.com/vi/VIDEO_ID_2/hqdefault.jpg" alt="TV/Music video 2" loading="lazy" />
+            <span>Project title 2</span>
+          </a>
+        </div>
+        <div class="video-card" data-reveal>
+          <a href="https://www.youtube.com/watch?v=VIDEO_ID_3" target="_blank" rel="noopener">
+            <img src="https://i.ytimg.com/vi/VIDEO_ID_3/hqdefault.jpg" alt="TV/Music video 3" loading="lazy" />
+            <span>Project title 3</span>
+          </a>
+        </div>
+        <div class="video-card" data-reveal>
+          <a href="https://www.youtube.com/watch?v=VIDEO_ID_4" target="_blank" rel="noopener">
+            <img src="https://i.ytimg.com/vi/VIDEO_ID_4/hqdefault.jpg" alt="TV/Music video 4" loading="lazy" />
+            <span>Project title 4</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- CORPORATE VIDEOS -->
+      <h3 class="kicker" data-reveal style="margin-top:28px">CORPORATE VIDEOS</h3>
+      <div class="video-grid">
+        <div class="video-card" data-reveal>
+          <a href="https://www.youtube.com/watch?v=VIDEO_ID_5" target="_blank" rel="noopener">
+            <img src="https://i.ytimg.com/vi/VIDEO_ID_5/hqdefault.jpg" alt="Corporate 1" loading="lazy" />
+            <span>Corporate title 1</span>
+          </a>
+        </div>
+        <div class="video-card" data-reveal>
+          <a href="https://www.youtube.com/watch?v=VIDEO_ID_6" target="_blank" rel="noopener">
+            <img src="https://i.ytimg.com/vi/VIDEO_ID_6/hqdefault.jpg" alt="Corporate 2" loading="lazy" />
+            <span>Corporate title 2</span>
+          </a>
+        </div>
+        <div class="video-card" data-reveal>
+          <a href="https://www.youtube.com/watch?v=VIDEO_ID_7" target="_blank" rel="noopener">
+            <img src="https://i.ytimg.com/vi/VIDEO_ID_7/hqdefault.jpg" alt="Corporate 3" loading="lazy" />
+            <span>Corporate title 3</span>
+          </a>
+        </div>
+        <div class="video-card" data-reveal>
+          <a href="https://www.youtube.com/watch?v=VIDEO_ID_8" target="_blank" rel="noopener">
+            <img src="https://i.ytimg.com/vi/VIDEO_ID_8/hqdefault.jpg" alt="Corporate 4" loading="lazy" />
+            <span>Corporate title 4</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- TRAILERS — FINISHING ASSISTANCE (ONLINE EDITING) -->
+      <h3 class="kicker" data-reveal style="margin-top:28px">TRAILERS — FINISHING ASSISTANCE (ONLINE EDITING)</h3>
+      <div class="video-grid">
+        <div class="video-card" data-reveal>
+          <a href="https://www.youtube.com/watch?v=VIDEO_ID_9" target="_blank" rel="noopener">
+            <img src="https://i.ytimg.com/vi/VIDEO_ID_9/hqdefault.jpg" alt="Trailer 1" loading="lazy" />
+            <span>Trailer title 1</span>
+          </a>
+        </div>
+        <div class="video-card" data-reveal>
+          <a href="https://www.youtube.com/watch?v=VIDEO_ID_10" target="_blank" rel="noopener">
+            <img src="https://i.ytimg.com/vi/VIDEO_ID_10/hqdefault.jpg" alt="Trailer 2" loading="lazy" />
+            <span>Trailer title 2</span>
+          </a>
+        </div>
+        <div class="video-card" data-reveal>
+          <a href="https://www.youtube.com/watch?v=VIDEO_ID_11" target="_blank" rel="noopener">
+            <img src="https://i.ytimg.com/vi/VIDEO_ID_11/hqdefault.jpg" alt="Trailer 3" loading="lazy" />
+            <span>Trailer title 3</span>
+          </a>
+        </div>
+        <div class="video-card" data-reveal>
+          <a href="https://www.youtube.com/watch?v=VIDEO_ID_12" target="_blank" rel="noopener">
+            <img src="https://i.ytimg.com/vi/VIDEO_ID_12/hqdefault.jpg" alt="Trailer 4" loading="lazy" />
+            <span>Trailer title 4</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- DIGITAL PROJECTS & VLOGS -->
+      <h3 class="kicker" data-reveal style="margin-top:28px">DIGITAL PROJECTS &amp; VLOGS</h3>
+      <div class="video-grid">
+        <div class="video-card" data-reveal>
+          <a href="https://www.youtube.com/watch?v=VIDEO_ID_13" target="_blank" rel="noopener">
+            <img src="https://i.ytimg.com/vi/VIDEO_ID_13/hqdefault.jpg" alt="Digital/Vlog 1" loading="lazy" />
+            <span>Digital title 1</span>
+          </a>
+        </div>
+        <div class="video-card" data-reveal>
+          <a href="https://www.youtube.com/watch?v=VIDEO_ID_14" target="_blank" rel="noopener">
+            <img src="https://i.ytimg.com/vi/VIDEO_ID_14/hqdefault.jpg" alt="Digital/Vlog 2" loading="lazy" />
+            <span>Digital title 2</span>
+          </a>
+        </div>
+        <div class="video-card" data-reveal>
+          <a href="https://www.youtube.com/watch?v=VIDEO_ID_15" target="_blank" rel="noopener">
+            <img src="https://i.ytimg.com/vi/VIDEO_ID_15/hqdefault.jpg" alt="Digital/Vlog 3" loading="lazy" />
+            <span>Digital title 3</span>
+          </a>
+        </div>
+        <div class="video-card" data-reveal>
+          <a href="https://www.youtube.com/watch?v=VIDEO_ID_16" target="_blank" rel="noopener">
+            <img src="https://i.ytimg.com/vi/VIDEO_ID_16/hqdefault.jpg" alt="Digital/Vlog 4" loading="lazy" />
+            <span>Digital title 4</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLIENT LOGOS -->
+    <section class="section container" id="clients">
+      <h2 data-reveal>Edited for</h2>
+      <div class="logo-grid">
+        <!-- Replace placeholders with 21 real logos (transparent PNG/SVG) -->
+        <div class="logo" data-reveal><img src="https://dummyimage.com/200x80/eeeeee/aaaaaa&text=Client+1" alt="Client 1" loading="lazy"></div>
+        <div class="logo" data-reveal><img src="https://dummyimage.com/200x80/eeeeee/aaaaaa&text=Client+2" alt="Client 2" loading="lazy"></div>
+        <div class="logo" data-reveal><img src="https://dummyimage.com/200x80/eeeeee/aaaaaa&text=Client+3" alt="Client 3" loading="lazy"></div>
+        <div class="logo" data-reveal><img src="https://dummyimage.com/200x80/eeeeee/aaaaaa&text=Client+4" alt="Client 4" loading="lazy"></div>
+        <div class="logo" data-reveal><img src="https://dummyimage.com/200x80/eeeeee/aaaaaa&text=Client+5" alt="Client 5" loading="lazy"></div>
+        <div class="logo" data-reveal><img src="https://dummyimage.com/200x80/eeeeee/aaaaaa&text=Client+6" alt="Client 6" loading="lazy"></div>
+        <div class="logo" data-reveal><img src="https://dummyimage.com/200x80/eeeeee/aaaaaa&text=Client+7" alt="Client 7" loading="lazy"></div>
+        <div class="logo" data-reveal><img src="https://dummyimage.com/200x80/eeeeee/aaaaaa&text=Client+8" alt="Client 8" loading="lazy"></div>
+        <div class="logo" data-reveal><img src="https://dummyimage.com/200x80/eeeeee/aaaaaa&text=Client+9" alt="Client 9" loading="lazy"></div>
+        <div class="logo" data-reveal><img src="https://dummyimage.com/200x80/eeeeee/aaaaaa&text=Client+10" alt="Client 10" loading="lazy"></div>
+        <div class="logo" data-reveal><img src="https://dummyimage.com/200x80/eeeeee/aaaaaa&text=Client+11" alt="Client 11" loading="lazy"></div>
+        <div class="logo" data-reveal><img src="https://dummyimage.com/200x80/eeeeee/aaaaaa&text=Client+12" alt="Client 12" loading="lazy"></div>
+        <div class="logo" data-reveal><img src="https://dummyimage.com/200x80/eeeeee/aaaaaa&text=Client+13" alt="Client 13" loading="lazy"></div>
+        <div class="logo" data-reveal><img src="https://dummyimage.com/200x80/eeeeee/aaaaaa&text=Client+14" alt="Client 14" loading="lazy"></div>
+        <div class="logo" data-reveal><img src="https://dummyimage.com/200x80/eeeeee/aaaaaa&text=Client+15" alt="Client 15" loading="lazy"></div>
+        <div class="logo" data-reveal><img src="https://dummyimage.com/200x80/eeeeee/aaaaaa&text=Client+16" alt="Client 16" loading="lazy"></div>
+        <div class="logo" data-reveal><img src="https://dummyimage.com/200x80/eeeeee/aaaaaa&text=Client+17" alt="Client 17" loading="lazy"></div>
+        <div class="logo" data-reveal><img src="https://dummyimage.com/200x80/eeeeee/aaaaaa&text=Client+18" alt="Client 18" loading="lazy"></div>
+        <div class="logo" data-reveal><img src="https://dummyimage.com/200x80/eeeeee/aaaaaa&text=Client+19" alt="Client 19" loading="lazy"></div>
+        <div class="logo" data-reveal><img src="https://dummyimage.com/200x80/eeeeee/aaaaaa&text=Client+20" alt="Client 20" loading="lazy"></div>
+        <div class="logo" data-reveal><img src="https://dummyimage.com/200x80/eeeeee/aaaaaa&text=Client+21" alt="Client 21" loading="lazy"></div>
+      </div>
+    </section>
+
+    <!-- INSTAGRAM -->
+    <section class="section container" id="instagram">
+      <h2 data-reveal>Instagram</h2>
+      <p class="lead" data-reveal>Latest from <a href="https://www.instagram.com/parakhina.alex/" target="_blank" rel="noopener">@parakhina.alex</a></p>
+
+      <!-- Option A (quickest): paste a widget iframe from SnapWidget/LightWidget here and delete Option B below -->
+      <!-- Example (replace WIDGET_URL):
+      <div class="embed" style="aspect-ratio:auto; height:auto;">
+        <iframe src="WIDGET_URL" style="border:0; width:100%; height:600px;" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+      -->
+
+      <!-- Option B (recommended): dynamic feed via serverless proxy (/api/instagram) that uses Instagram Basic Display API token in env -->
+      <div class="insta-grid" id="instaGrid" data-reveal aria-live="polite"></div>
+      <div id="instaFallback" style="margin-top:10px; display:none;" aria-hidden="true">
+        <a class="btn ghost" href="https://www.instagram.com/parakhina.alex/" target="_blank" rel="noopener">Open Instagram →</a>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="section container" id="services">
+      <h2 data-reveal>Services</h2>
+      <p class="lead" data-reveal>Flexible packages for producers, agencies and founders. Clear scopes, fair pricing, tidy delivery.</p>
+      <div class="services">
+        <article class="card" aria-label="End-to-end editing" data-reveal>
+          <h3>End-to-end editing</h3>
+          <p>Assembly to final delivery for branded films, interviews, explainers and short docs. Includes basic colour pass, mix, captions and export set.</p>
+        </article>
+        <article class="card" aria-label="Social packages" data-reveal>
+          <h3>Social packages</h3>
+          <p>Batches of cutdowns, subtitles, aspect ratios (16:9 / 1:1 / 9:16), and motion titles for campaigns across YouTube, Instagram and TikTok.</p>
+        </article>
+        <article class="card" aria-label="Remote collaboration" data-reveal>
+          <h3>Remote collaboration</h3>
+          <p>Calm, structured feedback sessions via Zoom/Meet; live reviews; tidy project handovers. Comfortable with shared drives and proxies.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Testimonial / CTA strip -->
+    <section class="section" style="background: var(--muted);">
+      <div class="container">
+        <blockquote data-reveal>“Alex has that rare mix of story sense and pace. Our client signed off in one round — a first for us.” — Producer, London</blockquote>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section container" id="contact">
+      <h2 data-reveal>Let’s work together</h2>
+      <p class="lead" data-reveal>Tell me about your brief, timeline and deliverables. I’ll reply with availability and a clear scope.</p>
+      <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:14px;" data-reveal>
+        <a class="btn" href="mailto:alexbuhai93@gmail.com?subject=Edit%20enquiry" aria-label="Email Alex">Email Alex</a>
+        <a class="btn ghost" href="https://www.instagram.com/parakhina.alex/" target="_blank" rel="noopener" aria-label="Instagram">Instagram</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/alex-buhai-444754218/" target="_blank" rel="noopener" aria-label="LinkedIn">LinkedIn</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footerbar">
+      <div class="brand">AB</div>
+      <div class="social">
+        <a href="#home">Back to top ↑</a>
+      </div>
+      <small style="color:var(--subtle)">© <span id="y"></span> Alex Buhai. All rights reserved.</small>
+    </div>
+  </footer>
+
+  <script>
+    // Smooth anchors, theme toggle (Light default), intersection reveal, footer year, Instagram loader
+    document.addEventListener('DOMContentLoaded', () => {
+      // Smooth anchor scrolling
+      document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', e => {
+          const id = a.getAttribute('href');
+          const target = document.querySelector(id);
+          if (target) { e.preventDefault(); target.scrollIntoView({behavior:'smooth', block:'start'}); }
+        });
+      });
+
+      // Theme (on <html>)
+      const root = document.documentElement;
+      const btn = document.getElementById('themeToggle');
+      const saved = localStorage.getItem('theme');
+      const initial = saved || 'light';
+      root.setAttribute('data-theme', initial);
+      const setIcon = (t) => { if(!btn) return; btn.textContent = t === 'dark' ? '🌙' : '☀️'; btn.setAttribute('aria-pressed', String(t === 'dark')); };
+      setIcon(initial);
+      if (btn) {
+        btn.addEventListener('click', () => {
+          const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          root.setAttribute('data-theme', next);
+          localStorage.setItem('theme', next);
+          setIcon(next);
+        });
+      }
+
+      // Auto-mark reveal targets
+      const autoTargets = [
+        'h1', '.lede', '#work h2', '#work .kicker', '#services h2', '#services .lead', '.card', '.video-card', '#clients h2', '#clients .logo', '#about h2', '#about p', '#contact h2', '#contact .lead', '#instagram h2', '#instagram .lead'
+      ];
+      autoTargets.forEach(sel => document.querySelectorAll(sel).forEach(el => el.setAttribute('data-reveal','')));
+
+      // IntersectionObserver for reveal
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { root: null, threshold: 0.15, rootMargin: '0px 0px -10% 0px' });
+
+      document.querySelectorAll('[data-reveal]').forEach(el => io.observe(el));
+
+      // Instagram loader (Option B via /api/instagram proxy)
+      async function loadInstagram() {
+        const grid = document.getElementById('instaGrid');
+        const fallback = document.getElementById('instaFallback');
+        if (!grid) return;
+        try {
+          const res = await fetch('/api/instagram');
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          const items = (data && data.data) ? data.data.slice(0, 9) : [];
+          if (!items.length) throw new Error('No media');
+          items.forEach(item => {
+            const a = document.createElement('a');
+            a.href = item.permalink; a.target = '_blank'; a.rel = 'noopener';
+            if (item.media_type === 'VIDEO') {
+              const v = document.createElement('video');
+              v.muted = true; v.playsInline = true; v.loop = true; v.autoplay = true;
+              v.src = item.media_url; v.poster = item.thumbnail_url || '';
+              grid.appendChild(a); a.appendChild(v);
+            } else {
+              const img = document.createElement('img');
+              img.src = item.media_url; img.loading = 'lazy'; img.alt = (item.caption || 'Instagram post').slice(0,120);
+              a.appendChild(img); grid.appendChild(a);
+            }
+          });
+        } catch (e) {
+          if (fallback) fallback.style.display = 'block';
+        }
+      }
+      loadInstagram();
+
+      // Year in footer
+      const y = document.getElementById('y');
+      if (y) y.textContent = new Date().getFullYear();
+    });
+  </script>
+</body>
+</html>
